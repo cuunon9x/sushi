@@ -490,7 +490,12 @@ function AppInner() {
         if (detailImgRef.current) detailImgRef.current.style.opacity = '0';
         detail.style.opacity = '';
         showScene(detail);
-        hideScene(sceneColRef.current);
+        // Hide the world scene INSTANTLY (not the 1.25s crossfade): while
+        // both scenes fade, the world text and the detail text sit on top
+        // of each other for a full second and read as a glitch. The
+        // flying photo is the continuity now, so the outgoing text can
+        // go at once and the detail text fades in clean behind it.
+        hideScene(sceneColRef.current, true);
         flyClone(startRect, target, blendImg, { fadeIn: true, fromRadius: chipImg === dishZoneRef.current ? '0%' : '35%', toRadius: '0%' }, (clone) => {
           if (detailImgRef.current) detailImgRef.current.style.opacity = '1';
           layoutHotspots();
@@ -587,7 +592,9 @@ function AppInner() {
       }
       const endRect = aspectBox(rawEnd, blendImg);
       if (detailImgRef.current) detailImgRef.current.style.opacity = '0';
-      hideScene(sceneDetailRef.current);
+      // Same as the open flight: hide the detail scene instantly so its
+      // text never sits on top of the world text while both fade.
+      hideScene(sceneDetailRef.current, true);
       flyClone(startRect, endRect, blendImg, { fadeOut: true, fromRadius: '0%', toRadius: lastChipRef.current === dishZoneRef.current ? '0%' : '35%' }, (clone) => {
         clone.remove();
         if (detailImgRef.current) detailImgRef.current.style.opacity = '1';
