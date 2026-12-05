@@ -91,10 +91,24 @@ export function bannerDishRect(
   const ox = layerRect.left + (layerRect.width - cw) * opx;
   const oy = layerRect.top + (layerRect.height - ch) * opy;
   const b = world.dishBox;
-  return {
+  const rect = {
     left: ox + b[0] * cw,
     top: oy + b[1] * ch,
     width: (b[2] - b[0]) * cw,
     height: (b[3] - b[1]) * ch,
   };
+  // Clamp to the visible layer. On a portrait phone the cover crop can
+  // push part of the dish off-screen (the dish sits at the banner's
+  // right edge), and the flight — and the tap zone — must track only
+  // the dish the user actually sees. Without this, aspectBox expands
+  // the off-screen part into a huge square clone that starts hanging
+  // off the screen edge, so the photo pops in big instead of flying
+  // from the dish. On desktop the dish is fully in frame, so this is
+  // a no-op there. (Sushi-only addition; BAGVERSE's tall bag + portrait
+  // photo never hits this.)
+  const x0 = Math.max(rect.left, layerRect.left);
+  const y0 = Math.max(rect.top, layerRect.top);
+  const x1 = Math.min(rect.left + rect.width, layerRect.left + layerRect.width);
+  const y1 = Math.min(rect.top + rect.height, layerRect.top + layerRect.height);
+  return { left: x0, top: y0, width: Math.max(0, x1 - x0), height: Math.max(0, y1 - y0) };
 }
