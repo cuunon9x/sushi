@@ -354,7 +354,7 @@ function AppInner() {
       fromRect: Rect,
       toRect: Rect,
       imgEl: HTMLImageElement,
-      opts: { fadeIn?: boolean; fadeOut?: boolean },
+      opts: { fadeIn?: boolean; fadeOut?: boolean; fromRadius?: string; toRadius?: string },
       done: (clone: HTMLImageElement) => void,
     ) => {
       killClones();
@@ -366,6 +366,7 @@ function AppInner() {
       clone.style.width = `${fromRect.width}px`;
       clone.style.height = `${fromRect.height}px`;
       clone.style.transformOrigin = 'top left';
+      clone.style.borderRadius = opts.fromRadius ?? '0%';
       document.body.appendChild(clone);
       const dx = toRect.left - fromRect.left;
       const dy = toRect.top - fromRect.top;
@@ -382,6 +383,16 @@ function AppInner() {
         { x: dx, y: dy, scale: s },
         { duration: FLIGHT_MS / 1000, ease: FLIGHT_EASE },
       );
+      // The detail photo is square and the thumbnail is round: ease the
+      // clone's corners between the two shapes as it flies, instead of
+      // crossfading a square clone into a round thumb at the end.
+      // (Radius % is relative to the clone's layout box, so it composes
+      // with the scale transform and lands on the thumb's 1rem.)
+      const fromR = opts.fromRadius ?? '0%';
+      const toR = opts.toRadius ?? '0%';
+      if (fromR !== toR) {
+        animate(clone, { borderRadius: [fromR, toR] }, { duration: FLIGHT_MS / 1000, ease: FLIGHT_EASE });
+      }
       if (opts.fadeIn) {
         animate(clone, { opacity: [0, 1] }, { duration: 0.32, ease: 'easeOut' });
       }
@@ -480,7 +491,7 @@ function AppInner() {
         detail.style.opacity = '';
         showScene(detail);
         hideScene(sceneColRef.current);
-        flyClone(startRect, target, blendImg, { fadeIn: true }, (clone) => {
+        flyClone(startRect, target, blendImg, { fadeIn: true, fromRadius: chipImg === dishZoneRef.current ? '0%' : '35%', toRadius: '0%' }, (clone) => {
           if (detailImgRef.current) detailImgRef.current.style.opacity = '1';
           layoutHotspots();
           let handed = false;
@@ -547,7 +558,12 @@ function AppInner() {
       if (frozen && frozen !== 'none') frame.style.transform = frozen;
       sceneDetailRef.current?.classList.add('flight');
       showScene(sceneColRef.current);
-      positionDishUI();
+      // Lay out the caption / tap zone once the flight is underway, not
+      // in the flight-start frame: the synchronous getBoundingClientRect
+      // reads used to cost a dropped frame right as the photo started
+      // moving back. The world scene fades in over 1.25s, so 350ms
+      // is invisible.
+      setTimeout(() => positionDishUI(), 350);
       const startRect = aspectBox(containRect(frame.getBoundingClientRect() as Rect, blendImg), blendImg);
       let rawEnd =
         lastChipRef.current === dishZoneRef.current
@@ -572,7 +588,7 @@ function AppInner() {
       const endRect = aspectBox(rawEnd, blendImg);
       if (detailImgRef.current) detailImgRef.current.style.opacity = '0';
       hideScene(sceneDetailRef.current);
-      flyClone(startRect, endRect, blendImg, { fadeOut: true }, (clone) => {
+      flyClone(startRect, endRect, blendImg, { fadeOut: true, fromRadius: '0%', toRadius: lastChipRef.current === dishZoneRef.current ? '0%' : '35%' }, (clone) => {
         clone.remove();
         if (detailImgRef.current) detailImgRef.current.style.opacity = '1';
         if (detailFrameRef.current) detailFrameRef.current.style.transform = '';
