@@ -52,6 +52,37 @@ export function aspectBox(
   };
 }
 
+/**
+ * The largest box with the photograph's aspect that fits INSIDE the rect,
+ * centred. Used for the return flight's banner endpoint: the banner dish
+ * is a wide flat plate, and expanding a portrait photo to cover it (see
+ * aspectBox) grows the clone past the dish — on a phone the SALMON plate
+ * becomes a 390x520 photo, bigger than the detail frame it flew from, so
+ * the return reads as the photo growing instead of coming home. Fitting
+ * inside keeps the return at or below the detail size: it shrinks or
+ * glides, never grows. The thumbnail endpoint keeps aspectBox — it is
+ * already small, so expanding to cover it is the tidy landing.
+ */
+export function aspectBoxFit(
+  rect: Rect,
+  img: { naturalWidth: number; naturalHeight: number } | null,
+): Rect {
+  if (!img || !img.naturalWidth || !img.naturalHeight) return rect;
+  const a = img.naturalWidth / img.naturalHeight;
+  let w = rect.width;
+  let h = w / a;
+  if (h > rect.height) {
+    h = rect.height;
+    w = h * a;
+  }
+  return {
+    left: rect.left + (rect.width - w) / 2,
+    top: rect.top + (rect.height - h) / 2,
+    width: w,
+    height: h,
+  };
+}
+
 export interface BannerWorld {
   bannerNat: [number, number];
   dishBox: [number, number, number, number];
