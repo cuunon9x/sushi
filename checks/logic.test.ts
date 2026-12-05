@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WORLDS, DISHES, SOON, dishById, worldById } from '../src/data/catalog';
 import { fmt } from '../src/lib/format';
-import { containRect, aspectBox, bannerDishRect } from '../src/lib/geometry';
+import { containRect, aspectBox, aspectBoxFit, bannerDishRect } from '../src/lib/geometry';
 import {
   initialState,
   cartList,
@@ -129,6 +129,23 @@ describe('geometry', () => {
     expect(r.height).toBe(200);
     expect(r.left).toBe(100);
     expect(r.top).toBe(50);
+  });
+
+  it('aspectBoxFit fits the image aspect inside a rect, centred', () => {
+    // Portrait photo (3:4) inside a square dish rect: the largest portrait
+    // box that fits is 150x200, centred — it never grows past the rect.
+    const r = aspectBoxFit({ left: 100, top: 100, width: 200, height: 200 }, { naturalWidth: 1200, naturalHeight: 1600 });
+    expect(r.width).toBe(150);
+    expect(r.height).toBe(200);
+    expect(r.left).toBe(125);
+    expect(r.top).toBe(100);
+    // A wide dish rect: the fit is bounded by the height, so the photo
+    // lands small on the plate instead of expanding past it.
+    const w = aspectBoxFit({ left: 0, top: 0, width: 390, height: 290 }, { naturalWidth: 1200, naturalHeight: 1600 });
+    expect(w.width).toBeCloseTo(217.5, 5);
+    expect(w.height).toBe(290);
+    expect(w.left).toBeCloseTo(86.25, 5);
+    expect(w.top).toBe(0);
   });
 
   it('bannerDishRect locates the dish box inside a cover banner', () => {
