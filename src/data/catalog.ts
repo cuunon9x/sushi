@@ -261,12 +261,17 @@ export const DISHES: Dish[] = [
   }
 ];
 
+// dishBox: the signature (featured) dish as painted in each banner,
+// measured from the banner photograph per world — the same per-banner
+// measurement BAGVERSE uses for bagBox. It drives the EXPLORE / BACK
+// flight endpoints, the tap zone and the caption anchor, so a loose box
+// makes the photo fly from a huge vague area (and stutter on a phone).
 export const WORLDS: World[] = [
   {
     id: "salmon", no: "01", nameA: "Salmon", nameB: "Freshness", full: "Salmon",
     tone: "Salmon orange", giant: "SALMON",
     hero: "hero-salmon.webp", banner: "banner-salmon.webp",
-    bannerNat: [1920, 1280], dishBox: [0.52, 0.45, 0.99, 0.9],
+    bannerNat: [1920, 1280], dishBox: [0.56, 0.65, 0.98, 0.89],
     bannerAlt: "Chef in a dark uniform plating salmon nigiri on a black stone counter, a large plate of salmon nigiri on the right, vivid orange silk flowing behind", heroAlt: "Chef in a dark uniform holding a long yanagiba knife against a vivid salmon-orange silk backdrop",
     floatImg: "salmon-nigiri.webp", floatAlt: "Two pieces of salmon nigiri on a small black ceramic plate",
     eyebrow: "Nº 01 · Salmon — Winter 2026", tag: "Salmon orange — the colour of the first catch at dawn. Faroe Islands salmon, Koshihikari rice and a knife that has never hurried: three dishes, one colour, no shortcuts.",
@@ -277,7 +282,7 @@ export const WORLDS: World[] = [
     id: "crimson", no: "02", nameA: "Crimson", nameB: "Fire", full: "Crimson",
     tone: "Crimson red", giant: "CRIMSON",
     hero: "hero-crimson.webp", banner: "banner-crimson.webp",
-    bannerNat: [1920, 1280], dishBox: [0.52, 0.45, 0.99, 0.9],
+    bannerNat: [1920, 1280], dishBox: [0.67, 0.62, 0.98, 0.85],
     bannerAlt: "Chef in a dark uniform slicing ruby-red tuna on a black stone counter, a large plate of tuna nigiri on the right, deep crimson silk flowing behind", heroAlt: "Chef in a dark uniform holding a long yanagiba knife against a deep crimson silk backdrop",
     floatImg: "tuna-nigiri.webp", floatAlt: "Two pieces of akami tuna nigiri on a small black ceramic plate",
     eyebrow: "Nº 02 · Crimson — Winter 2026", tag: "Crimson red — the colour of akami tuna at its deepest. Ruby flesh, sharp ponzu and a heat that arrives late and stays: three dishes, one colour, no mercy.",
@@ -288,7 +293,7 @@ export const WORLDS: World[] = [
     id: "golden", no: "03", nameA: "Golden", nameB: "Crunch", full: "Golden",
     tone: "Golden", giant: "GOLDEN",
     hero: "hero-golden.webp", banner: "banner-golden.webp",
-    bannerNat: [1920, 1280], dishBox: [0.52, 0.45, 0.99, 0.9],
+    bannerNat: [1920, 1280], dishBox: [0.67, 0.44, 0.98, 0.80],
     bannerAlt: "Chef in a dark uniform lifting golden tempura shrimp from hot oil on a black stone counter, a large plate of tempura ebi on the right, rich golden silk flowing behind", heroAlt: "Chef in a dark uniform holding a long yanagiba knife against a rich golden silk backdrop",
     floatImg: "tempura-ebi.webp", floatAlt: "Two golden tempura shrimp on a small black ceramic plate",
     eyebrow: "Nº 03 · Golden — Winter 2026", tag: "Golden — the colour of tempura at the exact second it leaves the oil. Feather-light batter, shattering crisp, gone in one bite: three dishes, one colour, no waiting.",
@@ -299,7 +304,7 @@ export const WORLDS: World[] = [
     id: "midnight", no: "04", nameA: "Midnight", nameB: "Depth", full: "Midnight",
     tone: "Midnight black", giant: "MIDNIGHT",
     hero: "hero-midnight.webp", banner: "banner-midnight.webp",
-    bannerNat: [1920, 1280], dishBox: [0.52, 0.45, 0.99, 0.9],
+    bannerNat: [1920, 1280], dishBox: [0.45, 0.54, 0.68, 0.82],
     bannerAlt: "Chef in a dark uniform presenting a dark lacquered bowl of unagi donburi on a black stone counter, the bowl on the right, near-black midnight blue silk flowing behind", heroAlt: "Chef in a dark uniform holding a long yanagiba knife against a near-black midnight blue silk backdrop",
     floatImg: "unagi-don.webp", floatAlt: "A dark lacquered bowl of unagi donburi",
     eyebrow: "Nº 04 · Midnight — Winter 2026", tag: "Midnight — the colour of the kitchen after the last guest leaves. Glossy unagi, briny uni and bowls built for the dark: three dishes, one colour, no light wasted.",
@@ -310,7 +315,7 @@ export const WORLDS: World[] = [
     id: "tokyo", no: "05", nameA: "Tokyo", nameB: "Essence", full: "Tokyo",
     tone: "Tokyo deep red", giant: "TOKYO",
     hero: "hero-tokyo.webp", banner: "banner-tokyo.webp",
-    bannerNat: [1920, 1280], dishBox: [0.52, 0.45, 0.99, 0.9],
+    bannerNat: [1920, 1280], dishBox: [0.52, 0.43, 0.98, 0.88],
     bannerAlt: "Chef in a dark uniform arranging an ornate omakase platter on a black stone counter, the platter on the right, deep red paper screens behind", heroAlt: "Chef in a dark uniform holding a long yanagiba knife against a deep red backdrop with Japanese paper screens",
     floatImg: "omakase.webp", floatAlt: "An ornate omakase platter of sashimi, nigiri and dragon roll",
     eyebrow: "Nº 05 · Tokyo — Winter 2026", tag: "Tokyo — the city the whole verse is named for. The chef's omakase: eighteen pieces, for two, and nothing to decide but how slowly to eat. Omakase · 18 pieces · for two.",
