@@ -134,6 +134,10 @@ describe('geometry', () => {
     // 1920x1280 banner painted cover into a 1920x900 layer at rest scale 1.03:
     // cover scale = max(1920/1920, 900/1280) * 1.03 = 1.03; painted 1977.6 x 1318.4,
     // centred -> ox = -28.8, oy = -209.2. dishBox [0.52,0.45,0.99,0.9].
+    // The painted dish runs 9px past the layer's right edge and 77px
+    // past its bottom (the 1.03 overscan), so the visible rect is the
+    // intersection with the layer — that is what the flight and the tap
+    // zone must track.
     const r = bannerDishRect(
       { bannerNat: [1920, 1280], dishBox: [0.52, 0.45, 0.99, 0.9] },
       { left: 0, top: 0, width: 1920, height: 900 },
@@ -141,8 +145,27 @@ describe('geometry', () => {
     );
     expect(r.left).toBeCloseTo(-28.8 + 0.52 * 1977.6, 0);
     expect(r.top).toBeCloseTo(-209.2 + 0.45 * 1318.4, 0);
-    expect(r.width).toBeCloseTo(0.47 * 1977.6, 0);
-    expect(r.height).toBeCloseTo(0.45 * 1318.4, 0);
+    expect(r.width).toBeCloseTo(1920 - (-28.8 + 0.52 * 1977.6), 0);
+    expect(r.height).toBeCloseTo(900 - (-209.2 + 0.45 * 1318.4), 0);
+  });
+
+  it('bannerDishRect clamps the dish to the visible layer on a portrait phone', () => {
+    // 390x852 phone, banner 1920x1280 cover (imgEl null -> object-position
+    // defaults to centred): the SALMON dish [0.56,0.65,0.98,0.89] paints
+    // 553px wide starting at x 274 and runs off the right edge, so the
+    // visible dish is only the 116px slice inside the layer — the flight
+    // must start from that, not from a square hanging off the screen.
+    // (On the real phone object-position is 80%, which puts the same
+    // dish at x -4 with a 390px visible slice; the clamp is identical.)
+    const r = bannerDishRect(
+      { bannerNat: [1920, 1280], dishBox: [0.56, 0.65, 0.98, 0.89] },
+      { left: 0, top: 0, width: 390, height: 852 },
+      null,
+    );
+    expect(r.left).toBeCloseTo(274, 0);
+    expect(r.top).toBeCloseTo(558, 0);
+    expect(r.width).toBeCloseTo(116, 0);
+    expect(r.height).toBeCloseTo(211, 0);
   });
 
   it('bannerDishRect returns an empty rect for a zero-width layer', () => {
