@@ -569,6 +569,13 @@ function AppInner() {
       // moving back. The world scene fades in over 1.25s, so 350ms
       // is invisible.
       setTimeout(() => positionDishUI(), 350);
+      // The detail scene scrolls (hotspot notes below the photo). If the
+      // user pressed BACK while scrolled down, the photo frame sits above
+      // the viewport and its rect would start the flight off-screen — a
+      // visible jump. Reset the scroll first so the rect is the photo's
+      // on-screen position. This runs in the same synchronous block as
+      // the instant hide below, so no paint shows the scrolled content.
+      if (sceneDetailRef.current) sceneDetailRef.current.scrollTop = 0;
       const startRect = aspectBox(containRect(frame.getBoundingClientRect() as Rect, blendImg), blendImg);
       let rawEnd =
         lastChipRef.current === dishZoneRef.current
