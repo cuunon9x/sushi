@@ -251,8 +251,10 @@ describe('dish detail + cart', () => {
     // The detail image src is set synchronously by fillDetailImgs once
     // the preloads resolve — no rAF timing involved (the 'shown' class
     // depends on requestAnimationFrame, which proved flaky across runs).
+    // The detail image is the portrait blend (3:4 crop), not the square
+    // dish photo — same as BAGVERSE's separate portrait blend files.
     await waitFor(
-      () => expect(document.querySelector('#detailImg')?.getAttribute('src')).toContain('salmon-nigiri.webp'),
+      () => expect(document.querySelector('#detailImg')?.getAttribute('src')).toContain('salmon-nigiri-blend.webp'),
       { timeout: 8000 },
     );
     expect(document.querySelector('#sceneDetail .detail-name')?.textContent).toBe('Salmon Nigiri');

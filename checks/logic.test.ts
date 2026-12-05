@@ -76,7 +76,8 @@ describe('catalog', () => {
     for (const d of DISHES) {
       for (const f of [d.img, d.full, d.blend]) files.add(f);
     }
-    expect(files.size).toBe(25);
+    // 25 original files + 15 portrait blend files (one per dish).
+    expect(files.size).toBe(40);
     for (const f of files) {
       expect(existsSync(join(ASSETS, f)), `${f} exists`).toBe(true);
     }
