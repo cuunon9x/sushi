@@ -521,7 +521,7 @@
          fixed behind everything while the words scroll over it, and
          the cover crop leans right so chef and dish stay in frame. */
       @media (max-width: 900px) {
-        .scene-col { overflow-y: auto; }
+        .scene-col { overflow-y: auto; padding-bottom: 6.5rem; }
         .scene-col .bg-layer { position: fixed; }
         .scene-col .bg-banner { object-position: 80% 50%; }
         /* Mobile: the whole text block sits lower (ported from the
@@ -546,12 +546,19 @@
           width: auto;
           margin: 1.4rem auto 0;
         }
+        /* Locked to the viewport bottom (user request 2026-12-05):
+           the bar used to sit in normal flow, so its height followed
+           the text above and it jumped between worlds. Fixed + a
+           constant rem offset (no vh — the iOS URL bar makes vh
+           unstable) keeps the pager and thumbnails rigid while the
+           words scroll behind them; padding-bottom on .scene-col
+           above keeps the last text clear of the bar. */
         .col-bottom {
-          position: relative;
-          left: auto;
-          right: auto;
-          bottom: auto;
-          padding: 1.6rem 1.2rem 2rem;
+          position: fixed;
+          left: 1.2rem;
+          right: 1.2rem;
+          bottom: 1.2rem;
+          padding: 0;
           align-items: center;
         }
         .giant-col { left: 50%; top: 30%; font-size: 44vw; }
