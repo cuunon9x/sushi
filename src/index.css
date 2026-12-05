@@ -1,0 +1,1093 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap');
+:root {
+        --accent: #d94f1e;
+        --accent-deep: #8f2a10;
+        --gold: #c9a24b;
+        --hero-ink: #f6ecdc;
+        --panel-bg: #f7f1e6;
+        --panel-ink: #241118;
+        --panel-muted: #75605f;
+        --panel-line: rgba(36, 17, 24, 0.16);
+        --card: #fffaf0;
+        --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+      }
+      body[data-world="crimson"] { --accent: #c22333; --accent-deep: #8f1220; }
+      body[data-world="golden"] { --accent: #b08a3e; --accent-deep: #8a6410; }
+      body[data-world="midnight"] { --accent: #5a6b9e; --accent-deep: #2a3352; }
+      body[data-world="tokyo"] { --accent: #a31621; --accent-deep: #4d0810; }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --panel-bg: #14090e;
+          --panel-ink: #f2e8da;
+          --panel-muted: #b7a298;
+          --panel-line: rgba(242, 232, 218, 0.16);
+          --card: #1d0d14;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: #0a0407;
+        color: var(--hero-ink);
+        font-family: "Jost", system-ui, sans-serif;
+        font-weight: 300;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+      img { display: block; max-width: 100%; }
+      button, a.btn {
+        min-height: 2.75rem;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 70;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem clamp(1rem, 4vw, 3rem);
+        color: var(--hero-ink);
+      }
+      .nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(5, 1, 3, 0.45), transparent);
+        z-index: -1;
+        pointer-events: none;
+      }
+      .wordmark {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: 0.42em;
+        text-decoration: none;
+        color: inherit;
+        padding: 0.4rem 0;
+        background: none;
+        border: 0;
+        text-align: left;
+      }
+      .nav-links { display: flex; gap: clamp(1.2rem, 3.5vw, 2.8rem); }
+      .nav-links button {
+        background: none;
+        border: 0;
+        color: inherit;
+        font-size: 0.78rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        padding: 0.6rem 0.1rem;
+        opacity: 0.85;
+        min-height: 2.75rem;
+      }
+      .nav-links button:hover { opacity: 1; }
+      @media (max-width: 760px) {
+        .nav-links { display: none; }
+        .nav { padding: 0.8rem 0.9rem; gap: 0.5rem; }
+        .wordmark { font-size: 1.12rem; letter-spacing: 0.26em; }
+        .menu-btn, .cart-btn, .reserve-btn { padding: 0.4rem 0.75rem; font-size: 0.7rem; letter-spacing: 0.14em; }
+      }
+      @media (max-width: 420px) {
+        .cart-btn .cart-label { display: none; }
+        .wordmark { font-size: 1.02rem; letter-spacing: 0.2em; }
+      }
+      .nav-right { display: flex; align-items: center; gap: 0.6rem; }
+      .menu-btn {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(246, 236, 220, 0.5);
+        border-radius: 999px;
+        color: inherit;
+        padding: 0.45rem 1rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      @media (max-width: 760px) { .menu-btn { display: inline-flex; align-items: center; } }
+      .reserve-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        color: #fff6ec;
+        padding: 0.45rem 1rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        transition: filter 0.3s ease, background 0.8s ease;
+      }
+      .reserve-btn:hover { filter: brightness(1.12); }
+      .cart-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        border: 1px solid rgba(246, 236, 220, 0.5);
+        border-radius: 999px;
+        color: inherit;
+        padding: 0.45rem 1rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        transition: border-color 0.3s ease;
+      }
+      .cart-btn:hover { border-color: var(--hero-ink); }
+      .cart-count {
+        display: inline-grid;
+        place-items: center;
+        min-width: 1.35rem;
+        height: 1.35rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff6ec;
+        font-size: 0.75rem;
+        letter-spacing: 0;
+        padding: 0 0.3rem;
+        transition: background 0.8s ease;
+      }
+
+      /* ---------- Stage & scenes ---------- */
+      .stage { position: fixed; inset: 0; overflow: hidden; background: #0a0407; }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: none;
+        opacity: 0;
+        transition: opacity 1.25s ease;
+      }
+      .scene.active { display: block; z-index: 2; }
+      .scene.shown { opacity: 1; }
+      /* Background: a blurred ambient copy fills the frame, the full
+         chef portrait stands in the middle as a figure. */
+      .bg-layer {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.15s ease;
+        overflow: hidden;
+      }
+      .bg-layer.on { opacity: 1; }
+      /* The world banner is ONE composed photograph: the chef,
+         the silk and the signature dish all live in the same image, so
+         nothing on the scene is a separate pasted picture any more. */
+      .bg-banner {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+        transform: scale(1.03);
+        transform-origin: 50% 45%;
+        will-change: transform;
+      }
+      /* Ken Burns “breathing” — only the live front banner moves, and
+         only while it is on display. It eases very slowly between
+         1.03 and 1.09 with a whisper of pan, like a studio camera
+         push-in; the next banner breathes toward the opposite side
+         (.kb-rev). Text, captions and the dish click-zone live outside
+         this layer, so they never move with it. During a slide the
+         JS freezes the breath in place (and .stage.sliding pauses
+         everything), so the photograph is perfectly still while it
+         glides. Both breaths START exactly at the banner's resting
+         scale (1.03): the moment the animation switches on — right
+         as a slide lands — the photograph does not jump a pixel.
+         The reverse breath is its own keyframes panning the other
+         way, never a backwards play from the far end of the cycle. */
+      @keyframes kbBreathe {
+        from { transform: scale(1.03) translate(0, 0); }
+        to { transform: scale(1.09) translate(-0.55%, -0.7%); }
+      }
+      @keyframes kbBreatheRev {
+        from { transform: scale(1.03) translate(0, 0); }
+        to { transform: scale(1.09) translate(0.55%, 0.6%); }
+      }
+      .bg-layer.kb-live .bg-banner {
+        animation: kbBreathe 9s ease-in-out infinite alternate;
+      }
+      .bg-layer.kb-live.kb-rev .bg-banner { animation-name: kbBreatheRev; }
+      .stage.sliding .bg-banner { animation-play-state: paused; }
+      /* Detail-scene ambient: a heavily blurred copy of the dish's OWN
+         photograph fills the whole scene, so the sharp centre photo
+         sits in a field of its own colour — same tones at every edge,
+         and the feathered mask melts the two layers into one banner. */
+      .bg-ambient {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 42%;
+        filter: blur(30px) brightness(0.84) saturate(1.12);
+        transform: scale(1.24);
+        animation: kenburns 26s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+      .bg-figwrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+      }
+      .bg-figure {
+        height: 100%;
+        width: auto;
+        max-width: none;
+        object-fit: contain;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+        animation: figDrift 24s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+      .bg-figure.ghost { opacity: 0.2; filter: blur(7px) saturate(0.85) brightness(0.92); animation: none; }
+      @keyframes kenburns {
+        from { transform: scale(1.18) translateY(0); }
+        to { transform: scale(1.26) translateY(-1.5%); }
+      }
+      @keyframes figDrift {
+        from { transform: scale(1) translateY(0); }
+        to { transform: scale(1.035) translateY(-0.6%); }
+      }
+      .scene-shade {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to top, rgba(8, 2, 5, 0.55) 0%, transparent 42%),
+          linear-gradient(100deg, rgba(8, 2, 5, 0.4) 0%, transparent 58%);
+        z-index: 1;
+      }
+      /* The golden banner is bright gold silk — deepen the shade so the
+         cream type stays readable over it. */
+      body[data-world="golden"] .scene-shade {
+        background:
+          linear-gradient(to top, rgba(46, 32, 18, 0.52) 0%, transparent 44%),
+          linear-gradient(100deg, rgba(46, 32, 18, 0.45) 0%, transparent 60%);
+      }
+
+      /* Gentle slide (auto / manual world switches) — the
+         incoming banner glides in horizontally over the outgoing
+         one, which drifts away slowly with a soft parallax. No
+         3D flip, no hard edge: just a slow, smooth slide. */
+      .bg-layer { will-change: transform, opacity; }
+      .bg-layer.sliding-in {
+        box-shadow: -28px 0 70px rgba(0, 0, 0, 0.32), 28px 0 70px rgba(0, 0, 0, 0.22);
+      }
+      .stage.sliding .dish-zone { pointer-events: none; }
+
+      /* Entrance choreography */
+      .rise { opacity: 0; }
+      .scene.shown .rise, .swap-in .rise {
+        animation: riseIn 1s var(--ease-out) forwards;
+        animation-delay: var(--d, 0s);
+      }
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ---------- World scene ---------- */
+      .giant-col {
+        position: absolute;
+        top: 46%;
+        left: 56%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(6rem, 19vw, 19rem);
+        letter-spacing: 0.05em;
+        line-height: 1;
+        white-space: nowrap;
+        color: rgba(246, 236, 220, 0.1);
+        user-select: none;
+        pointer-events: none;
+      }
+      .scene.shown .giant-col { animation: giantColIn 1.6s var(--ease-out) both; animation-delay: 0.1s; }
+      @keyframes giantColIn {
+        from { opacity: 0; transform: translate(-50%, -50%) scale(1.06); letter-spacing: 0.12em; }
+        to { opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: 0.05em; }
+      }
+      .col-left {
+        position: absolute;
+        z-index: 3;
+        left: clamp(1.2rem, 4.5vw, 3.5rem);
+        top: 50%;
+        transform: translateY(-54%);
+        width: min(24rem, 30vw);
+      }
+      .col-slogan {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+        color: #f3d9b8;
+        margin: 1rem 0 0;
+      }
+      .explore-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-top: 1.7rem;
+        padding: 0.55rem 0.55rem 0.55rem 1.5rem;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 236, 220, 0.55);
+        background: rgba(10, 3, 6, 0.3);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: var(--hero-ink);
+        font-size: 0.74rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        transition: border-color 0.3s ease, background 0.3s ease;
+      }
+      .explore-btn:hover { border-color: var(--hero-ink); background: rgba(10, 3, 6, 0.55); }
+      .explore-btn .arr {
+        display: grid;
+        place-items: center;
+        width: 2.3rem;
+        height: 2.3rem;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #241118;
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+      .scene-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        font-size: 0.76rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #e8c987;
+        margin: 0 0 1rem;
+      }
+      .scene-eyebrow::before { content: ""; width: 3rem; height: 1px; background: #e8c987; }
+      .col-title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.9rem, 5.8vw, 5.6rem);
+        line-height: 0.95;
+        margin: 0;
+      }
+      .col-title em { font-style: italic; font-weight: 300; color: #f3d9b8; }
+      .col-tag {
+        max-width: 24rem;
+        font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+        color: rgba(246, 236, 220, 0.82);
+        margin: 0.9rem 0 0;
+      }
+      /* The signature dish already stands inside the banner photograph
+         itself, on the right. This invisible zone sits exactly over it:
+         clicking it flies the dish into the detail scene. A breath of
+         light on hover is the only hint that it can be touched. */
+      .dish-zone {
+        position: absolute;
+        z-index: 3;
+        right: 1.5%;
+        top: 33%;
+        width: 25%;
+        height: 44%;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        transition: background 0.5s ease;
+      }
+      .dish-zone:hover, .dish-zone:focus-visible {
+        background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(255, 244, 220, 0.16), transparent 72%);
+        outline: none;
+      }
+      /* Caption under the dish, printed over the banner silk */
+      .dish-cap {
+        position: absolute;
+        z-index: 3;
+        right: clamp(1.2rem, 4.5vw, 4rem);
+        top: 79%;
+        width: min(17rem, 19.5vw);
+        text-align: center;
+        pointer-events: none;
+      }
+      .dish-cap .fn {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 500;
+        display: block;
+        line-height: 1.1;
+        text-shadow: 0 1px 16px rgba(0, 0, 0, 0.45);
+      }
+      .dish-cap .fp { font-size: 0.9rem; color: rgba(246, 236, 220, 0.85); letter-spacing: 0.06em; display: block; margin-top: 0.25rem; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
+      .dish-cap .fv {
+        pointer-events: auto;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid rgba(232, 201, 135, 0.5);
+        padding: 0 0 0.2rem;
+        min-height: 0;
+        font-size: 0.68rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: #e8c987;
+        display: inline-block;
+        margin-top: 0.55rem;
+      }
+      /* Thumbnails — bottom right */
+      .col-thumbs { display: flex; gap: 0.6rem; align-items: flex-end; }
+      .thumb {
+        width: 3.6rem;
+        height: 4.6rem;
+        padding: 0;
+        border: 1px solid rgba(246, 236, 220, 0.35);
+        background: rgba(10, 3, 6, 0.35);
+        overflow: hidden;
+        opacity: 0.75;
+        transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out);
+      }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .thumb:hover { opacity: 1; border-color: var(--hero-ink); transform: translateY(-4px); }
+      /* Bottom bar — pagination bottom-left, thumbnails bottom-right */
+      .col-bottom {
+        position: absolute;
+        z-index: 4;
+        left: clamp(1.2rem, 4.5vw, 3.5rem);
+        right: clamp(1.2rem, 4.5vw, 3.5rem);
+        bottom: clamp(1.2rem, 3.5vh, 2.2rem);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        pointer-events: none;
+      }
+      .col-bottom > * { pointer-events: auto; }
+      .col-pager { display: flex; align-items: center; gap: 1rem; }
+      .col-pager .count {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.7rem;
+        letter-spacing: 0.1em;
+        color: rgba(246, 236, 220, 0.95);
+        line-height: 1;
+      }
+      .col-pager .count small { color: rgba(246, 236, 220, 0.5); font-size: 1.05rem; }
+      .arrow-btn {
+        width: 3.1rem;
+        height: 3.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 236, 220, 0.5);
+        background: rgba(10, 3, 6, 0.35);
+        color: var(--hero-ink);
+        font-size: 1.25rem;
+        display: grid;
+        place-items: center;
+        transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-out);
+      }
+      .arrow-btn:hover { border-color: var(--hero-ink); background: rgba(10, 3, 6, 0.6); transform: scale(1.06); }
+      .drag-hint {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.36em;
+        text-transform: uppercase;
+        color: rgba(246, 236, 220, 0.6);
+        margin-left: 0.6rem;
+      }
+      .drag-hint::before { content: ""; width: 2.6rem; height: 1px; background: rgba(246, 236, 220, 0.5); }
+      @media (max-width: 900px) { .drag-hint { display: none; } }
+
+      /* World scene — stacked on narrow screens. The banner stays
+         fixed behind everything while the words scroll over it, and
+         the cover crop leans right so chef and dish stay in frame. */
+      @media (max-width: 900px) {
+        .scene-col { overflow-y: auto; }
+        .scene-col .bg-layer { position: fixed; }
+        .scene-col .bg-banner { object-position: 80% 50%; }
+        /* Mobile: the whole text block sits lower (ported from the
+           BAGVERSE mobile fix) — the top padding pushes the eyebrow,
+           title, button and the dish caption below it down ~60px, so
+           the words clear the chef's face and the pager lands closer
+           to the bottom edge. */
+        .col-left {
+          position: relative;
+          left: auto;
+          top: auto;
+          transform: none;
+          width: auto;
+          padding: 9rem 1.2rem 0;
+        }
+        .col-title { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+        .dish-zone { right: 0; top: 30%; width: 48%; height: 42%; }
+        .dish-cap {
+          position: relative;
+          right: auto;
+          top: auto;
+          width: auto;
+          margin: 1.4rem auto 0;
+        }
+        .col-bottom {
+          position: relative;
+          left: auto;
+          right: auto;
+          bottom: auto;
+          padding: 1.6rem 1.2rem 2rem;
+          align-items: center;
+        }
+        .giant-col { left: 50%; top: 30%; font-size: 44vw; }
+      }
+
+      /* ---------- Detail scene ---------- */
+      .scene-detail { overflow-y: auto; overflow-x: hidden; }
+      .detail-shade {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          radial-gradient(ellipse 90% 70% at 50% 42%, transparent 30%, rgba(8, 2, 5, 0.42) 100%),
+          linear-gradient(to top, rgba(8, 2, 5, 0.82) 0%, rgba(8, 2, 5, 0.18) 45%, rgba(8, 2, 5, 0.3) 100%);
+      }
+      .giant {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(6rem, 22vw, 21rem);
+        letter-spacing: 0.05em;
+        line-height: 1;
+        white-space: nowrap;
+        color: rgba(246, 236, 220, 0.13);
+        user-select: none;
+        pointer-events: none;
+      }
+      .scene.shown .giant { animation: giantIn 1.6s var(--ease-out) both; animation-delay: 0.15s; }
+      @keyframes giantIn {
+        from { opacity: 0; transform: translate(-50%, -50%) scale(1.07); letter-spacing: 0.14em; }
+        to { opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: 0.05em; }
+      }
+      .detail-stage {
+        position: relative;
+        z-index: 3;
+        min-height: 100%;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .d-zone { position: absolute; z-index: 4; }
+      .d-topleft { top: 6.6rem; left: clamp(1.2rem, 4.5vw, 3.5rem); width: min(21rem, 25vw); }
+      .d-topright { top: 6.6rem; right: clamp(1.2rem, 4.5vw, 3.5rem); width: min(15rem, 19vw); text-align: right; }
+      .d-art { font-size: 0.68rem; letter-spacing: 0.34em; text-transform: uppercase; color: rgba(246, 236, 220, 0.62); margin: 0 0 0.7rem; line-height: 2; }
+      .d-specs { left: clamp(1.2rem, 4.5vw, 3.5rem); bottom: 2.4rem; width: min(21rem, 26vw); }
+      .d-notes { display: none; }
+      .d-buy { right: clamp(1.2rem, 4.5vw, 3.5rem); bottom: 2.4rem; width: min(19rem, 24vw); }
+      .d-buy .btn { width: 100%; }
+      .detail-head {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2rem, 3.6vw, 3rem);
+        line-height: 1.08;
+        margin: 0 0 1.1rem;
+      }
+      .detail-head em { font-style: italic; font-weight: 300; color: #f3d9b8; }
+      /* Loose spec rows — label left, value right, hairline beneath */
+      .spec-rows { display: grid; }
+      .spec-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.4rem;
+        padding: 0.62rem 0;
+        border-bottom: 1px solid rgba(246, 236, 220, 0.28);
+      }
+      .spec-row .sk {
+        font-size: 0.7rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(246, 236, 220, 0.62);
+      }
+      .spec-row .sv {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.18rem;
+        color: var(--hero-ink);
+        text-align: right;
+      }
+      .detail-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      /* Dish photographs are square (1600×1600), so the frame is
+         square too: the photograph fills it exactly, no letterbox. */
+      .detail-dish-frame {
+        position: relative;
+        height: min(56vh, 560px);
+        aspect-ratio: 1 / 1;
+        max-width: 92vw;
+      }
+      @media (max-width: 900px) { .detail-dish-frame { height: 44vh; } }
+      .detail-dish-frame::after {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        bottom: -2.2rem;
+        height: 2rem;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), transparent 70%);
+        filter: blur(4px);
+      }
+      /* Halo: the same dish photograph, enlarged and blurred, centred
+         exactly behind the sharp one. Its colour field radiates from
+         the same centre, so the sharp photo dissolves into its own
+         colour first, and the halo dissolves into the ambient field
+         — two gradual steps, no edge anywhere. */
+      .detail-halo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 165%;
+        height: 165%;
+        transform: translate(-50%, -50%);
+        object-fit: contain;
+        filter: blur(16px) brightness(0.88) saturate(1.08);
+        z-index: 0;
+        pointer-events: none;
+      }
+      #detailImg {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .scene.shown .detail-dish-frame { animation: bagFloat 7s ease-in-out 1.2s infinite alternate; }
+      /* While a dish flight is running the float is frozen: the frame
+         must hold perfectly still at the measured rect, or the flying
+         clone lands a few pixels away from the real photograph and
+         the eye reads the handoff as a jerk. The float only starts
+         once the clone has dissolved into the real image. */
+      .scene.flight .detail-dish-frame { animation: none; }
+      /* The detail scene's ambient layers are huge blurred photographs
+         on infinite kenburns loops — repainting them every frame while
+         the dish clone flies over the top starves the flight of frames
+         and reads as a stutter. They hold perfectly still for the
+         duration of a flight and resume the moment it lands. */
+      .scene.flight .bg-ambient, .scene.flight .bg-figure { animation-play-state: paused; }
+      @keyframes bagFloat {
+        from { transform: translateY(0); }
+        to { transform: translateY(-10px); }
+      }
+      /* Hotspots — numbered dots pinned to real parts of the dish.
+         The notes themselves live OUTSIDE the photograph, in the open
+         space on either side, spread apart by the layout script so no
+         two labels ever touch; a thin SVG leader runs from each dot
+         out to its note, the way the original campaign frame does it. */
+      #hotspots { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+      #hsSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; }
+      #hsSvg polyline { fill: none; stroke: rgba(246, 236, 220, 0.55); stroke-width: 1; }
+      .scene.shown #hsSvg { animation: hsIn 0.9s ease forwards; animation-delay: 0.6s; }
+      .hotspot { position: absolute; width: 0; height: 0; opacity: 0; }
+      .scene.shown .hotspot { animation: hsIn 0.9s ease forwards; animation-delay: calc(0.55s + var(--i) * 0.14s); }
+      @keyframes hsIn { from { opacity: 0; } to { opacity: 1; } }
+      .hs-dot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform: translate(-50%, -50%);
+        width: 1.55rem;
+        height: 1.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 236, 220, 0.9);
+        background: rgba(10, 3, 6, 0.5);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        color: #fff6ec;
+        display: grid;
+        place-items: center;
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+      }
+      .hs-dot::after {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 236, 220, 0.35);
+        animation: hsPulse 3.2s ease-in-out infinite;
+      }
+      @keyframes hsPulse {
+        0%, 100% { transform: scale(0.82); opacity: 0.4; }
+        50% { transform: scale(1.08); opacity: 0.9; }
+      }
+      .hs-label {
+        position: absolute;
+        width: 10rem;
+        opacity: 0;
+      }
+      .hs-label.side-l { text-align: right; }
+      .scene.shown .hs-label { animation: hsIn 0.9s ease forwards; animation-delay: calc(0.55s + var(--i) * 0.14s); }
+      .hs-label b {
+        display: block;
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #e8c987;
+        margin-bottom: 0.3rem;
+      }
+      .hs-label span {
+        display: block;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: rgba(246, 236, 220, 0.85);
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+      }
+      /* Numbered note list — narrow screens only */
+      .note-row {
+        display: grid;
+        grid-template-columns: 1.9rem 1fr;
+        gap: 0.8rem;
+        padding: 0.85rem 0;
+        border-top: 1px solid rgba(246, 236, 220, 0.22);
+      }
+      .note-row .nn {
+        width: 1.55rem;
+        height: 1.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 236, 220, 0.8);
+        display: grid;
+        place-items: center;
+        font-size: 0.68rem;
+        color: #fff6ec;
+      }
+      .note-row b {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #e8c987;
+        margin-bottom: 0.2rem;
+      }
+      .note-row p { margin: 0; font-size: 0.9rem; color: rgba(246, 236, 220, 0.82); }
+      .detail-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #e8c987;
+        margin: 0 0 0.6rem;
+      }
+      .detail-name {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+        line-height: 1.05;
+        margin: 0;
+      }
+      .detail-desc { color: rgba(246, 236, 220, 0.85); font-size: 0.98rem; margin: 0.9rem 0 0; }
+      .detail-price { font-size: 1.3rem; letter-spacing: 0.06em; margin: 1.1rem 0 0; }
+      .detail-price small { display: block; font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(246, 236, 220, 0.6); margin-bottom: 0.2rem; }
+      .detail-actions { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.8rem; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.85rem 1.9rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 0.82rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: transform 0.25s ease, background 0.8s ease, color 0.25s ease, border-color 0.3s ease;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-solid { background: var(--accent); color: #fff6ec; border-color: var(--accent); }
+      .btn-solid:hover { filter: brightness(1.12); }
+      .btn-ghost-light { border-color: rgba(246, 236, 220, 0.5); color: var(--hero-ink); background: transparent; }
+      .btn-ghost-light:hover { border-color: var(--hero-ink); }
+      .back-pill {
+        position: absolute;
+        z-index: 5;
+        right: 0;
+        top: 56%;
+        border: 1px solid rgba(246, 236, 220, 0.45);
+        border-right: 0;
+        border-radius: 999px 0 0 999px;
+        background: rgba(10, 3, 6, 0.38);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: var(--hero-ink);
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        padding: 0.75rem 1rem 0.75rem 1.35rem;
+        transition: border-color 0.3s ease, background 0.3s ease;
+      }
+      .back-pill:hover { border-color: var(--hero-ink); background: rgba(10, 3, 6, 0.6); }
+
+      /* Detail scene — stacked flow on narrow screens */
+      @media (max-width: 900px) {
+        .detail-stage { display: flex; flex-direction: column; gap: 1.5rem; padding: 5.6rem 1.2rem 2.6rem; }
+        .d-zone { position: static; width: auto; text-align: left; }
+        .back-pill { position: static; align-self: flex-start; order: 0; border: 1px solid rgba(246, 236, 220, 0.45); border-radius: 999px; padding: 0.7rem 1.2rem; }
+        .d-topleft { order: 1; }
+        .detail-center { position: static; order: 2; pointer-events: auto; }
+        .d-notes { display: block; order: 3; }
+        .hs-label, #hsSvg { display: none; }
+        .d-specs { order: 4; }
+        .d-buy { order: 5; }
+        .d-topright { order: 6; }
+        .giant { top: 32%; font-size: 36vw; }
+      }
+
+      /* ---------- Panel (Menu / Craft / World / Experience / Reserve) ---------- */
+      .panel {
+        position: fixed;
+        inset: 0;
+        z-index: 85;
+        background: var(--panel-bg);
+        color: var(--panel-ink);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(2.5%);
+        transition: opacity 0.55s ease, transform 0.55s var(--ease-out), visibility 0s linear 0.55s;
+        overflow-y: auto;
+      }
+      .panel.open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.55s ease, transform 0.55s var(--ease-out); }
+      .panel-inner { width: min(980px, 100%); margin: 0 auto; padding: 1.4rem clamp(1.2rem, 5vw, 3rem) 4rem; }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.6rem 0 1.6rem;
+        border-bottom: 1px solid var(--panel-line);
+        margin-bottom: 2.2rem;
+      }
+      .panel-head .pt {
+        font-size: 0.78rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--panel-muted);
+      }
+      .panel h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.1rem, 5.5vw, 3.3rem);
+        line-height: 1.05;
+        margin: 0 0 1rem;
+      }
+      .panel h2 em { font-style: italic; color: var(--accent); transition: color 0.8s ease; }
+      .panel .lead { color: var(--panel-muted); max-width: 36rem; }
+      .icon-btn {
+        background: transparent;
+        border: 1px solid var(--panel-line);
+        border-radius: 999px;
+        width: 2.6rem;
+        height: 2.6rem;
+        display: grid;
+        place-items: center;
+        color: var(--panel-ink);
+        font-size: 1rem;
+        flex: 0 0 auto;
+      }
+      .col-list { border-top: 1px solid var(--panel-line); margin-top: 1.8rem; }
+      .col-row {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        width: 100%;
+        padding: 1.05rem 0.2rem;
+        border: 0;
+        border-bottom: 1px solid var(--panel-line);
+        background: none;
+        color: var(--panel-ink);
+        text-align: left;
+      }
+      .col-row .dot { width: 2.1rem; height: 2.1rem; border-radius: 999px; flex: 0 0 auto; border: 1px solid var(--panel-line); }
+      .col-row .nm { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 500; }
+      .col-row .tone { color: var(--panel-muted); font-size: 0.9rem; }
+      .col-row .st {
+        margin-left: auto;
+        font-size: 0.7rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--gold);
+        white-space: nowrap;
+      }
+      button.col-row.live { cursor: pointer; }
+      button.col-row.live:hover .nm { color: var(--accent); }
+      button.col-row.live .st { color: var(--accent); }
+      .col-row.soon { opacity: 0.62; }
+      .craft-list { border-top: 1px solid var(--panel-line); margin-top: 2rem; }
+      .craft-row {
+        display: grid;
+        grid-template-columns: 4.6rem 1fr 1.5fr;
+        gap: 1.3rem;
+        padding: 1.6rem 0;
+        border-bottom: 1px solid var(--panel-line);
+        align-items: baseline;
+      }
+      @media (max-width: 700px) { .craft-row { grid-template-columns: 3rem 1fr; } .craft-row p { grid-column: 2; } }
+      .craft-row .no { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.9rem; color: var(--gold); }
+      .craft-row h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.55rem; margin: 0; }
+      .craft-row p { color: var(--panel-muted); margin: 0; }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.4rem; }
+      .stat .num { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.8rem, 4.5vw, 2.6rem); color: var(--accent); line-height: 1; transition: color 0.8s ease; }
+      .stat .lbl { font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--panel-muted); margin-top: 0.45rem; }
+      .journal-list { display: grid; gap: 0; border-top: 1px solid var(--panel-line); margin-top: 1.8rem; }
+      .journal-row { padding: 1.7rem 0; border-bottom: 1px solid var(--panel-line); }
+      .journal-row .jd { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.5rem; }
+      .journal-row h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.7rem; margin: 0 0 0.5rem; line-height: 1.15; }
+      .journal-row p { color: var(--panel-muted); margin: 0; max-width: 38rem; }
+      .boutique-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2rem; }
+      @media (max-width: 760px) { .boutique-grid { grid-template-columns: 1fr; } }
+      .boutique {
+        border: 1px solid var(--panel-line);
+        padding: 1.6rem;
+        background: var(--card);
+      }
+      .boutique h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.6rem; margin: 0 0 0.6rem; }
+      .boutique p { color: var(--panel-muted); margin: 0; font-size: 0.94rem; }
+      .boutique a { color: var(--accent); }
+
+      /* ---------- Cart drawer ---------- */
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgba(8, 2, 4, 0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        z-index: 90;
+      }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100dvh;
+        width: min(26rem, 92vw);
+        background: var(--card);
+        color: var(--panel-ink);
+        z-index: 95;
+        transform: translateX(105%);
+        transition: transform 0.5s var(--ease-out);
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      }
+      .drawer.open { transform: none; }
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 1.4rem;
+        border-bottom: 1px solid var(--panel-line);
+      }
+      .drawer-head h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 500; margin: 0; }
+      .drawer .icon-btn { border-color: var(--panel-line); color: var(--panel-ink); }
+      .drawer-items { flex: 1; overflow-y: auto; padding: 1rem 1.4rem; display: flex; flex-direction: column; gap: 1.1rem; }
+      .drawer-empty { color: var(--panel-muted); text-align: center; padding: 3rem 1rem; }
+      .ci { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: 0.9rem; align-items: center; }
+      .ci img { width: 4.2rem; height: 5.2rem; object-fit: cover; }
+      .ci .nm { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.15; }
+      .ci .pr { color: var(--panel-muted); font-size: 0.9rem; }
+      .qty { display: inline-flex; align-items: center; gap: 0.15rem; border: 1px solid var(--panel-line); border-radius: 999px; margin-top: 0.4rem; }
+      .qty button { width: 2.2rem; height: 2.2rem; min-height: 2.2rem; background: none; border: 0; color: var(--panel-ink); font-size: 1rem; }
+      .qty output { min-width: 1.4rem; text-align: center; font-size: 0.95rem; }
+      .ci-remove { background: none; border: 0; color: var(--panel-muted); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.5rem; }
+      .ci-remove:hover { color: var(--accent); }
+      .drawer-foot { border-top: 1px solid var(--panel-line); padding: 1.2rem 1.4rem 1.5rem; }
+      .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+      .total-row .t { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.6rem; }
+      .drawer-foot .note { font-size: 0.82rem; color: var(--panel-muted); margin: 0 0 1rem; }
+      .drawer-foot .btn { width: 100%; }
+
+      /* Flying dish clone — it flies the same dish photograph as the
+         detail image, so the flight lands without a visible pop.
+         object-fit is CONTAIN, never cover: the clone's box is built
+         at the photograph's own aspect, so contain fills it exactly —
+         and even if a box were ever a few pixels off, contain can
+         only letterbox, while cover would crop the dish and show a
+         half image mid-flight. The clone element is the fully decoded
+         preload itself, so its first painted frame is already the
+         complete photograph. */
+      .fly-clone {
+        position: fixed;
+        z-index: 200;
+        object-fit: contain;
+        pointer-events: none;
+        margin: 0;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1.4rem;
+        transform: translate(-50%, 1.5rem);
+        background: var(--hero-ink);
+        color: #241118;
+        padding: 0.8rem 1.4rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+        z-index: 210;
+        max-width: 92vw;
+        text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bg-ambient, .bg-figure, .bg-banner { animation: none; }
+        .scene, .bg-layer, .panel, .drawer, .scrim { transition: none; }
+        .scene.shown .rise, .swap-in .rise, .scene.shown .giant, .scene.shown .giant-col, .scene.shown .detail-dish-frame, .scene.shown .hotspot, .scene.shown .hs-label, .scene.shown #hsSvg { animation: none; }
+        .hs-dot::after { animation: none; }
+        .hotspot, .hs-label, #hsSvg { opacity: 1; }
+        .rise { opacity: 1; }
+      }
+
+/* ---------- Responsive fixes (ported from the BAGVERSE 2026-12-04 audit) ----------
+   Mobile 390px had a 61px horizontal scroll in section#sceneCol: the giant
+   word at 44vw measured 511px wide. Belt and braces: clip horizontal
+   overflow on the world scene AND shrink the giant word so it fits.
+   Touch-action and overscroll-behavior lock the scene so a horizontal
+   swipe can never pan it sideways; giant word 28vw; bottom row sized to
+   fit 390px. */
+@media (max-width: 900px) {
+  .scene-col { overflow-x: clip; touch-action: pan-y; overscroll-behavior: contain; }
+  .giant-col { font-size: 28vw; max-width: 100vw; }
+  /* Bottom bar must fit 390px: counter on one line, smaller thumbs, wrap allowed. */
+  .col-pager .count { white-space: nowrap; font-size: 1.35rem; }
+  .col-bottom { flex-wrap: wrap; row-gap: 0.8rem; }
+  .thumb { width: 2.8rem; height: 3.6rem; }
+  .col-pager { gap: 0.6rem; }
+  .arrow-btn { width: 2.7rem; height: 2.7rem; }
+  .drag-hint { display: none; }
+}
+@media (max-width: 360px) {
+  .thumb { width: 2.5rem; height: 3.2rem; }
+  .arrow-btn { width: 2.7rem; height: 2.7rem; }
+}
