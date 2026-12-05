@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate } from 'motion';
 import { WORLDS, DISHES, worldById, dishById } from './data/catalog';
 import { asset, preloadImage } from './lib/assets';
-import { aspectBox, bannerDishRect, containRect, type NatSize, type Rect } from './lib/geometry';
+import { aspectBox, aspectBoxFit, bannerDishRect, containRect, type NatSize, type Rect } from './lib/geometry';
 import { useAutoplay } from './hooks/useAutoplay';
 import { StoreProvider, useStore, type PanelName } from './state/store';
 import { Header } from './components/Header';
@@ -597,7 +597,16 @@ function AppInner() {
             ? bannerDishRect(w, { left: lr.left, top: lr.top, width: lr.width, height: lr.height }, layer.img)
             : rawEnd;
       }
-      const endRect = aspectBox(rawEnd, blendImg);
+      // Banner endpoint: fit the portrait photo INSIDE the dish instead of
+      // expanding to cover it — expanding grows the clone past the plate
+      // (SALMON becomes 390x520, bigger than the detail frame), so the
+      // return reads as the photo growing instead of coming home. The
+      // thumbnail endpoint is already small, so it keeps the expand
+      // landing — and the user reports that one feels right as it is.
+      const endRect =
+        lastChipRef.current === dishZoneRef.current
+          ? aspectBoxFit(rawEnd, blendImg)
+          : aspectBox(rawEnd, blendImg);
       if (detailImgRef.current) detailImgRef.current.style.opacity = '0';
       // Same as the open flight: hide the detail scene instantly so its
       // text never sits on top of the world text while both fade.
