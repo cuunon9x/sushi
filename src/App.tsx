@@ -611,7 +611,13 @@ function AppInner() {
       // Same as the open flight: hide the detail scene instantly so its
       // text never sits on top of the world text while both fade.
       hideScene(sceneDetailRef.current, true);
-      flyClone(startRect, endRect, blendImg, { fadeOut: true, fromRadius: '0%', toRadius: lastChipRef.current === dishZoneRef.current ? '0%' : '35%' }, (clone) => {
+      // The return always lands rounded (35%), like the thumbnail: the
+      // banner endpoint used to land square (0%), and on a phone the
+      // portrait photo read as a hard square block over the dish. The
+      // clone's feathered mask (soft edges) is already on .fly-clone, so
+      // rounding the corners is what makes it melt into the dish the way
+      // the small thumbnail return does.
+      flyClone(startRect, endRect, blendImg, { fadeOut: true, fromRadius: '0%', toRadius: '35%' }, (clone) => {
         clone.remove();
         if (detailImgRef.current) detailImgRef.current.style.opacity = '1';
         if (detailFrameRef.current) detailFrameRef.current.style.transform = '';
